@@ -1,30 +1,24 @@
-\# Northwind Traders — SQL Business Analytics
+# Northwind Traders — SQL & Python Business Analytics
 
+End-to-end business analytics project exploring revenue performance, customer retention (RFM), sales team KPIs, and supply chain operations on the Microsoft Northwind database using **T-SQL (SQL Server)** and **Python (`pyodbc`, `pandas`, `matplotlib`, `seaborn`)**.
 
+---
 
-End-to-end SQL analytics project exploring revenue performance, customer retention (RFM), sales team KPIs, and supply chain operations on the Microsoft Northwind database using T-SQL (SQL Server).
+## Repository Structure
 
-
-
-\## Repository Structure
-
-\- `sql/01\_revenue\_analysis.sql` — Category revenue share, monthly revenue \& MoM growth, and top 3 products per category.
-
-\- `sql/02\_customer\_rfm.sql` — Customer lifetime summary, RFM-style tier segmentation (`VIP`, `At-Risk High Value`, `Regular`, `Dormant`, `Never Ordered`), and #1 buyer per country.
-
-\- `sql/03\_sales\_team\_kpi.sql` — Sales rep leaderboard (net revenue, distinct orders, AOV), territory \& region coverage, and discount impact analysis.
-
-\- `sql/04\_shipping\_ops.sql` — Carrier SLA performance (average lead time \& late shipment rate), pending/unshipped orders audit, and inventory reorder alerts.
-
-
-
-\## Key SQL Techniques Used
-
-\- Common Table Expressions (CTEs) \& multi-step query pipelines
-
-\- Window Functions (`DENSE\_RANK`, `LAG`, `SUM() OVER`)
-
-\- Conditional segmentation (`CASE WHEN`) \& null handling (`COALESCE`)
-
-\- Multi-table joins (`INNER JOIN`, `LEFT JOIN`) \& date calculations (`DATEDIFF`)
-
+```text
+northwind-sql-python-analytics/
+├── sql/
+│   ├── 01_revenue_analysis.sql     # Category share, monthly revenue & MoM growth, top 3 products/category
+│   ├── 02_customer_rfm.sql         # Customer lifetime summary, RFM segmentation, #1 buyer per country
+│   ├── 03_sales_team_kpi.sql       # Employee sales leaderboard, discount impact, territory/region coverage
+│   └── 04_shipping_ops.sql         # Carrier SLA lead time & late %, pending orders audit, reorder alerts
+├── scripts/
+│   └── generate_charts.py          # Connects to SQL Server via pyodbc and exports charts to assets/
+├── assets/
+│   ├── 01_revenue_overview.png
+│   ├── 02_customer_rfm_tiers.png
+│   ├── 03_sales_team_kpis.png
+│   └── 04_shipping_sla_ops.png
+├── requirements.txt
+└── README.md
